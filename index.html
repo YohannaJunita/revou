@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Expense & Budget Visualizer — track and visualize your personal expenses" />
+  <title>Expense &amp; Budget Visualizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,500;0,6..12,600;0,6..12,700;0,6..12,800;1,6..12,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="theme-light">
+
+  <!-- Background parallax blobs — digerakkan via JS scroll -->
+  <div class="bg-blob bg-blob--1" aria-hidden="true"></div>
+  <div class="bg-blob bg-blob--2" aria-hidden="true"></div>
+  <div class="bg-blob bg-blob--3" aria-hidden="true"></div>
+
+  <!-- Fatal error banner (ditampilkan jika localStorage tidak tersedia) -->
+  <div id="fatal-error" role="alert" aria-live="assertive" hidden>
+    <p id="fatal-error-message"></p>
+  </div>
+
+  <header class="app-header">
+    <h1>💸 Expense &amp; Budget Visualizer</h1>
+    <button
+      id="theme-toggle"
+      type="button"
+      aria-label="Toggle display theme"
+      aria-pressed="false"
+    >
+      🌙 Dark Mode
+    </button>
+  </header>
+
+  <main class="app-main">
+
+    <!-- ===== LEFT COLUMN: Form & Transaction List ===== -->
+    <div class="column column-left">
+
+      <!-- Total Expenses -->
+      <section class="card balance-card card--blob-1" aria-labelledby="balance-heading">
+        <h2 id="balance-heading">💰 Total Expenses</h2>
+        <p id="total-balance" aria-live="polite" aria-atomic="true">Rp 0</p>
+      </section>
+
+      <!-- Budget Warning Banner -->
+      <div
+        id="budget-warning"
+        role="alert"
+        aria-live="assertive"
+        aria-atomic="true"
+        hidden
+      >
+        ⚠️ Warning: Your total expenses have exceeded the set spending limit!
+      </div>
+
+      <!-- Add Transaction Form -->
+      <section class="card card--blob-2" aria-labelledby="transaction-form-heading">
+        <h2 id="transaction-form-heading">➕ Add Transaction</h2>
+        <form id="transaction-form" novalidate>
+          <div class="form-group">
+            <label for="item-name">Item Name <span aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="item-name"
+              name="itemName"
+              placeholder="e.g. Lunch"
+              autocomplete="off"
+              aria-required="true"
+              aria-describedby="item-name-error"
+            />
+            <span id="item-name-error" class="field-error" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="item-amount">Amount <span aria-hidden="true">*</span></label>
+            <input
+              type="number"
+              id="item-amount"
+              name="itemAmount"
+              placeholder="e.g. 35000"
+              min="0.01"
+              step="any"
+              aria-required="true"
+              aria-describedby="item-amount-error"
+            />
+            <span id="item-amount-error" class="field-error" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="category-select">Category <span aria-hidden="true">*</span></label>
+            <select
+              id="category-select"
+              name="category"
+              aria-required="true"
+              aria-describedby="category-error"
+            >
+              <option value="">-- Select Category --</option>
+            </select>
+            <span id="category-error" class="field-error" role="alert" aria-live="polite"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary">💾 Save Transaction</button>
+        </form>
+      </section>
+
+      <!-- Transaction History -->
+      <section class="card card--blob-3" aria-labelledby="transaction-list-heading">
+        <h2 id="transaction-list-heading">📋 Transaction History</h2>
+        <ul
+          id="transaction-list"
+          aria-label="Expense transaction list"
+          aria-live="polite"
+          aria-relevant="additions removals"
+        >
+          <!-- Populated by JavaScript -->
+        </ul>
+      </section>
+
+    </div>
+
+    <!-- ===== RIGHT COLUMN: Chart, Custom Categories, Spending Limit ===== -->
+    <div class="column column-right">
+
+      <!-- Expense Distribution Chart -->
+      <section class="card chart-card card--blob-4" aria-labelledby="chart-heading">
+        <h2 id="chart-heading">📊 Expense Distribution</h2>
+        <div id="chart-container" aria-label="Expense distribution chart by category">
+          <canvas
+            id="expense-chart"
+            role="img"
+            aria-label="Pie chart of expense distribution by category"
+          ></canvas>
+          <p id="chart-empty-message" hidden>No data available yet.</p>
+        </div>
+      </section>
+
+      <!-- Add Custom Category -->
+      <section class="card card--blob-5" aria-labelledby="category-form-heading">
+        <h2 id="category-form-heading">🏷️ Add Custom Category</h2>
+        <form id="category-form" novalidate>
+          <div class="form-group">
+            <label for="custom-category-name">Category Name <span aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="custom-category-name"
+              name="categoryName"
+              placeholder="e.g. Healthcare"
+              autocomplete="off"
+              aria-required="true"
+              aria-describedby="custom-category-error"
+            />
+            <span id="custom-category-error" class="field-error" role="alert" aria-live="polite"></span>
+          </div>
+          <button type="submit" class="btn btn-secondary">Add Category</button>
+        </form>
+        <div
+          id="custom-category-list"
+          role="list"
+          aria-label="Custom category list"
+          aria-live="polite"
+          aria-relevant="additions removals"
+        ></div>
+      </section>
+
+      <!-- Spending Limit -->
+      <section class="card card--blob-6" aria-labelledby="budget-form-heading">
+        <h2 id="budget-form-heading">🎯 Spending Limit</h2>
+        <form id="budget-form" novalidate>
+          <div class="form-group">
+            <label for="budget-limit">Spending Limit (Rp) <span aria-hidden="true">*</span></label>
+            <input
+              type="number"
+              id="budget-limit"
+              name="budgetLimit"
+              placeholder="e.g. 500000"
+              min="0.01"
+              step="any"
+              aria-required="true"
+              aria-describedby="budget-limit-error"
+            />
+            <span id="budget-limit-error" class="field-error" role="alert" aria-live="polite"></span>
+          </div>
+          <div class="btn-group">
+            <button type="submit" class="btn btn-secondary">🔒 Set Limit</button>
+            <button type="button" id="reset-budget-btn" class="btn btn-ghost">Reset Limit</button>
+          </div>
+        </form>
+      </section>
+
+    </div>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>💸 Expense &amp; Budget Visualizer &mdash; Data is saved in your browser 🔐</p>
+  </footer>
+
+  <!-- Chart.js via CDN -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- Aplikasi utama -->
+  <script type="module" src="js/script.js"></script>
+
+  <!-- Confirmation Modal -->
+  <div
+    id="confirmation-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    aria-describedby="modal-message"
+    hidden
+  >
+    <div class="modal__backdrop"></div>
+    <div class="modal__panel">
+      <h3 id="modal-title" class="modal__title">Confirm Action</h3>
+      <p id="modal-message" class="modal__message"></p>
+      <div class="modal__actions">
+        <button id="modal-cancel-btn" class="btn btn-secondary" type="button">Cancel</button>
+        <button id="modal-confirm-btn" class="btn btn-danger" type="button">Delete</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

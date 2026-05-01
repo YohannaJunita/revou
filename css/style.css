@@ -1,0 +1,1859 @@
+/* =============================================================
+   Expense & Budget Visualizer — style.css
+   Gaya: Glassmorphism + Soft UI
+   Struktur:
+     1. CSS Custom Properties (variabel tema)
+     2. Reset & Base
+     3. Background & Ambient
+     4. Layout (Grid/Flexbox, responsif)
+     5. Komponen: Header, Footer
+     6. Komponen: Card (Glassmorphism)
+     7. Komponen: Form & Input (Soft UI)
+     8. Komponen: Tombol (Gradient + Hover)
+     9. Komponen: Daftar Transaksi
+    10. Komponen: Chart
+    11. Komponen: Banner Peringatan & Error
+    12. Transisi Tema
+    13. Media Query — Mobile (<768px)
+   ============================================================= */
+
+/* ---------------------------------------------------------------
+   1. CSS Custom Properties — Tema Light
+   --------------------------------------------------------------- */
+:root {
+  /* Background utama — gradient lembut */
+  --color-bg-from:      #e8eaf6;
+  --color-bg-to:        #fce4ec;
+  --color-bg:           #eef0f8;
+
+  /* Glass surface */
+  --glass-bg:           rgba(255, 255, 255, 0.55);
+  --glass-border:       rgba(255, 255, 255, 0.75);
+  --glass-blur:         18px;
+
+  /* Teks */
+  --color-text:         #1a1a2e;
+  --color-text-muted:   #6b7280;
+  --color-surface:      rgba(255, 255, 255, 0.55);
+  --color-border:       rgba(255, 255, 255, 0.75);
+
+  /* Aksen — gradient ungu-biru */
+  --color-accent:       #6366f1;
+  --color-accent-end:   #8b5cf6;
+  --color-accent-hover: #4f46e5;
+  --color-accent-glow:  rgba(99, 102, 241, 0.35);
+
+  /* Sekunder — gradient teal */
+  --color-secondary:       #0ea5e9;
+  --color-secondary-end:   #06b6d4;
+  --color-secondary-hover: #0284c7;
+  --color-secondary-glow:  rgba(14, 165, 233, 0.30);
+
+  /* Status */
+  --color-error:           #ef4444;
+  --color-error-glow:      rgba(239, 68, 68, 0.25);
+  --color-warning-bg:      rgba(254, 243, 199, 0.80);
+  --color-warning-text:    #92400e;
+  --color-warning-border:  rgba(245, 158, 11, 0.60);
+
+  /* Fatal error */
+  --color-fatal-bg:        rgba(254, 226, 226, 0.85);
+  --color-fatal-text:      #991b1b;
+  --color-fatal-border:    #dc2626;
+
+  /* Soft UI shadows (light source dari kiri-atas) */
+  --shadow-soft-out:
+    6px 6px 16px rgba(163, 177, 198, 0.45),
+   -4px -4px 12px rgba(255, 255, 255, 0.80);
+  --shadow-soft-in:
+    inset 3px 3px 8px rgba(163, 177, 198, 0.40),
+    inset -3px -3px 8px rgba(255, 255, 255, 0.75);
+  --shadow-glass:
+    0 8px 32px rgba(31, 38, 135, 0.15),
+    0 2px 8px rgba(31, 38, 135, 0.08);
+  --shadow-glass-hover:
+    0 16px 48px rgba(31, 38, 135, 0.22),
+    0 4px 16px rgba(31, 38, 135, 0.12);
+  --shadow-btn:
+    0 4px 15px rgba(99, 102, 241, 0.40),
+    0 2px 6px rgba(99, 102, 241, 0.20);
+  --shadow-btn-hover:
+    0 8px 25px rgba(99, 102, 241, 0.55),
+    0 4px 12px rgba(99, 102, 241, 0.30);
+
+  /* Tipografi */
+  --font-heading:       "Montserrat", system-ui, sans-serif;
+  --font-family:        "Nunito Sans", system-ui, -apple-system, sans-serif;
+  --font-size-base:     1rem;
+  --font-size-sm:       0.875rem;
+  --font-size-lg:       1.25rem;
+  --font-size-xl:       1.75rem;
+  --font-size-2xl:      2.5rem;
+
+  /* Spasi */
+  --space-xs:   0.25rem;
+  --space-sm:   0.5rem;
+  --space-md:   1rem;
+  --space-lg:   1.5rem;
+  --space-xl:   2rem;
+
+  /* Border radius — lebih bulat untuk Soft UI */
+  --radius-sm:  0.5rem;
+  --radius-md:  0.875rem;
+  --radius-lg:  1.25rem;
+  --radius-xl:  1.75rem;
+
+  /* Touch target */
+  --touch-target: 44px;
+}
+
+/* ---------------------------------------------------------------
+   1b. CSS Custom Properties — Tema Dark
+   --------------------------------------------------------------- */
+body.theme-dark {
+  --color-bg-from:      #0f0c29;
+  --color-bg-to:        #1a1a2e;
+  --color-bg:           #16213e;
+
+  --glass-bg:           rgba(30, 30, 60, 0.55);
+  --glass-border:       rgba(255, 255, 255, 0.10);
+  --glass-blur:         20px;
+
+  --color-text:         #e2e8f0;
+  --color-text-muted:   #94a3b8;
+  --color-surface:      rgba(30, 30, 60, 0.55);
+  --color-border:       rgba(255, 255, 255, 0.10);
+
+  --color-accent:       #818cf8;
+  --color-accent-end:   #a78bfa;
+  --color-accent-hover: #6366f1;
+  --color-accent-glow:  rgba(129, 140, 248, 0.40);
+
+  --color-secondary:       #38bdf8;
+  --color-secondary-end:   #22d3ee;
+  --color-secondary-hover: #0ea5e9;
+  --color-secondary-glow:  rgba(56, 189, 248, 0.35);
+
+  --color-error:           #f87171;
+  --color-error-glow:      rgba(248, 113, 113, 0.30);
+  --color-warning-bg:      rgba(69, 26, 3, 0.75);
+  --color-warning-text:    #fde68a;
+  --color-warning-border:  rgba(217, 119, 6, 0.50);
+
+  --color-fatal-bg:        rgba(69, 10, 10, 0.80);
+  --color-fatal-text:      #fca5a5;
+  --color-fatal-border:    #ef4444;
+
+  --shadow-soft-out:
+    6px 6px 16px rgba(0, 0, 0, 0.50),
+   -3px -3px 10px rgba(255, 255, 255, 0.04);
+  --shadow-soft-in:
+    inset 3px 3px 8px rgba(0, 0, 0, 0.45),
+    inset -3px -3px 8px rgba(255, 255, 255, 0.04);
+  --shadow-glass:
+    0 8px 32px rgba(0, 0, 0, 0.40),
+    0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-glass-hover:
+    0 16px 48px rgba(0, 0, 0, 0.55),
+    0 4px 16px rgba(0, 0, 0, 0.35);
+  --shadow-btn:
+    0 4px 15px rgba(129, 140, 248, 0.45),
+    0 2px 6px rgba(129, 140, 248, 0.25);
+  --shadow-btn-hover:
+    0 8px 25px rgba(129, 140, 248, 0.60),
+    0 4px 12px rgba(129, 140, 248, 0.35);
+}
+
+/* ---------------------------------------------------------------
+   2. Reset & Base
+   --------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  /* Gradient background */
+  background: linear-gradient(135deg, var(--color-bg-from) 0%, var(--color-bg-to) 100%);
+  background-attachment: fixed;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+/* ── Panduan Tipografi ──────────────────────────────────────
+   Kontras hierarki dicapai melalui kombinasi:
+   weight (900 → 700 → 600), letter-spacing (negatif → netral),
+   dan line-height (ketat → longgar).
+   ─────────────────────────────────────────────────────────── */
+
+/* h1 — App title: paling dominan, tracking sangat ketat */
+h1 {
+  font-size: var(--font-size-xl);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+/* h2 — Card title: tegas tapi tidak bersaing dengan h1 */
+h2 {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+/* h3 — Sub-label / section kecil */
+h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0em;
+}
+
+/* p — Body text: ringan, longgar, mudah dipindai */
+p {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  font-weight: 400;
+  line-height: 1.75;
+  letter-spacing: 0.01em;
+}
+
+ul { list-style: none; }
+
+/* ---------------------------------------------------------------
+/* ---------------------------------------------------------------
+   3. Background Orbs — ambient glow + floating animation
+   --------------------------------------------------------------- */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 0;
+  /* GPU-accelerated — tidak trigger layout/paint */
+  will-change: transform;
+}
+
+body::before {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, #818cf8, transparent 70%);
+  top: -120px;
+  left: -120px;
+  animation: orb-float-a 9s ease-in-out infinite;
+}
+
+body::after {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, #f472b6, transparent 70%);
+  bottom: -100px;
+  right: -100px;
+  animation: orb-float-b 11s ease-in-out infinite;
+}
+
+body.theme-dark::before {
+  background: radial-gradient(circle, #4f46e5, transparent 70%);
+  opacity: 0.25;
+}
+
+body.theme-dark::after {
+  background: radial-gradient(circle, #7c3aed, transparent 70%);
+  opacity: 0.20;
+}
+
+/* ── Floating keyframes — translate3d agar GPU-accelerated ── */
+@keyframes orb-float-a {
+  0%   { transform: translate3d(0,    0px,  0) scale(1.00); }
+  30%  { transform: translate3d(18px, -28px, 0) scale(1.04); }
+  60%  { transform: translate3d(-12px, 16px, 0) scale(0.97); }
+  100% { transform: translate3d(0,    0px,  0) scale(1.00); }
+}
+
+@keyframes orb-float-b {
+  0%   { transform: translate3d(0,    0px,  0) scale(1.00); }
+  25%  { transform: translate3d(-20px, 22px, 0) scale(1.05); }
+  55%  { transform: translate3d(14px, -18px, 0) scale(0.96); }
+  100% { transform: translate3d(0,    0px,  0) scale(1.00); }
+}
+
+/* ── Parallax blob elements (diisi via HTML + JS) ── */
+.bg-blob {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+  filter: blur(70px);
+  opacity: 0.22;
+}
+
+.bg-blob--1 {
+  width: 340px;
+  height: 340px;
+  background: radial-gradient(circle, #34d399, transparent 70%);
+  top: 35%;
+  left: -80px;
+  animation: orb-pulse-a 13s ease-in-out infinite;
+}
+
+.bg-blob--2 {
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, #fbbf24, transparent 70%);
+  top: 20%;
+  right: -60px;
+  animation: orb-pulse-b 10s ease-in-out infinite;
+}
+
+.bg-blob--3 {
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, #60a5fa, transparent 70%);
+  bottom: 25%;
+  left: 40%;
+  animation: orb-pulse-c 8s ease-in-out infinite;
+}
+
+body.theme-dark .bg-blob--1 { background: radial-gradient(circle, #059669, transparent 70%); opacity: 0.18; }
+body.theme-dark .bg-blob--2 { background: radial-gradient(circle, #d97706, transparent 70%); opacity: 0.16; }
+body.theme-dark .bg-blob--3 { background: radial-gradient(circle, #2563eb, transparent 70%); opacity: 0.15; }
+
+@keyframes orb-pulse-a {
+  0%   { transform: translate3d(0, 0px,   0) scale(1.00); }
+  40%  { transform: translate3d(0, -22px, 0) scale(1.06); }
+  100% { transform: translate3d(0, 0px,   0) scale(1.00); }
+}
+
+@keyframes orb-pulse-b {
+  0%   { transform: translate3d(0, 0px,  0) scale(1.00); }
+  45%  { transform: translate3d(0, 18px, 0) scale(0.94); }
+  100% { transform: translate3d(0, 0px,  0) scale(1.00); }
+}
+
+@keyframes orb-pulse-c {
+  0%   { transform: translate3d(0, 0px,   0) scale(1.00); }
+  50%  { transform: translate3d(0, -14px, 0) scale(1.08); }
+  100% { transform: translate3d(0, 0px,   0) scale(1.00); }
+}
+
+/* Semua konten di atas orbs */
+.app-header,
+.app-main,
+.app-footer,
+#fatal-error {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------------------------------------------------------------
+   4. Layout — Desktop (≥768px): dua kolom
+   --------------------------------------------------------------- */
+.app-main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-xl);
+  flex: 1;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+/* ---------------------------------------------------------------
+   5. Header & Footer — Glass
+   --------------------------------------------------------------- */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-xl);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 4px 24px rgba(31, 38, 135, 0.10);
+}
+
+.app-header h1 {
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-end));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+}
+
+.app-footer {
+  text-align: center;
+  padding: var(--space-md) var(--space-xl);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border-top: 1px solid var(--glass-border);
+}
+
+/* ---------------------------------------------------------------
+   6. Card — Glassmorphism
+   --------------------------------------------------------------- */
+.card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-glass);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-glass-hover);
+}
+
+.card h2 {
+  margin-bottom: var(--space-md);
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* Saldo Total — balance card khusus */
+.balance-card {
+  background: linear-gradient(135deg,
+    rgba(99, 102, 241, 0.18) 0%,
+    rgba(139, 92, 246, 0.12) 100%);
+  border-color: rgba(99, 102, 241, 0.30);
+}
+
+.balance-card #total-balance {
+  font-size: var(--font-size-2xl);
+  font-family: var(--font-heading);
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-end));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-top: var(--space-xs);
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+  /* Siapkan untuk animasi flash — will-change agar GPU-accelerated */
+  will-change: filter;
+  transition: filter 0.15s ease;
+}
+
+/* ── Count-up green flash ───────────────────────────────────────
+   Saat nilai naik, teks berkilat hijau lembut lalu kembali ke
+   gradient ungu asli. Menggunakan filter hue-rotate + brightness
+   agar kompatibel dengan -webkit-text-fill-color: transparent.
+   ─────────────────────────────────────────────────────────────── */
+@keyframes balance-flash-up {
+  0%   {
+    filter: none;
+  }
+  15%  {
+    filter:
+      drop-shadow(0 0 8px rgba(52, 211, 153, 0.90))
+      drop-shadow(0 0 20px rgba(52, 211, 153, 0.50))
+      brightness(1.35)
+      hue-rotate(120deg);
+  }
+  40%  {
+    filter:
+      drop-shadow(0 0 5px rgba(52, 211, 153, 0.60))
+      brightness(1.15)
+      hue-rotate(80deg);
+  }
+  100% {
+    filter: none;
+  }
+}
+
+.balance-card #total-balance.balance--flash {
+  animation: balance-flash-up 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ---------------------------------------------------------------
+   7. Form & Input — Soft UI
+   --------------------------------------------------------------- */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+
+.form-group:last-of-type {
+  margin-bottom: var(--space-lg);
+}
+
+label {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  font-family: var(--font-heading);
+  color: var(--color-text);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+label span[aria-hidden="true"] {
+  color: var(--color-error);
+  margin-left: 2px;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+  width: 100%;
+  min-height: var(--touch-target);
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--font-size-base);
+  font-family: var(--font-family);
+  color: var(--color-text);
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1.5px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  outline: none;
+  box-shadow: var(--shadow-soft-in);
+  /* Transisi mulus 250ms untuk semua properti interaktif */
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.20s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 0.25s ease;
+}
+
+/* Hover — border mulai berwarna sebelum diklik */
+input[type="text"]:hover,
+input[type="number"]:hover,
+select:hover {
+  border-color: rgba(99, 102, 241, 0.50);
+  box-shadow:
+    var(--shadow-soft-in),
+    0 0 0 2px rgba(99, 102, 241, 0.10);
+}
+
+/* Focus — border ungu penuh + outer glow berlapis */
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus {
+  border-color: var(--color-accent);
+  box-shadow:
+    var(--shadow-soft-in),
+    0 0 0 3px var(--color-accent-glow),
+    0 0 12px rgba(99, 102, 241, 0.20);
+  transform: scale(1.015);
+  background: rgba(255, 255, 255, 0.70);
+}
+
+body.theme-dark input[type="text"]:focus,
+body.theme-dark input[type="number"]:focus,
+body.theme-dark select:focus {
+  background: rgba(30, 30, 60, 0.75);
+  box-shadow:
+    var(--shadow-soft-in),
+    0 0 0 3px rgba(129, 140, 248, 0.35),
+    0 0 16px rgba(129, 140, 248, 0.18);
+}
+
+/* Error state */
+input[aria-invalid="true"],
+select[aria-invalid="true"] {
+  border-color: var(--color-error);
+  box-shadow:
+    var(--shadow-soft-in),
+    0 0 0 3px var(--color-error-glow);
+}
+
+.field-error {
+  font-size: var(--font-size-sm);
+  color: var(--color-error);
+  min-height: 1.2em;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ---------------------------------------------------------------
+   8. Tombol — Gradient + Glow + Hover lift
+   --------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: var(--touch-target);
+  min-width: var(--touch-target);
+  padding: var(--space-sm) var(--space-lg);
+  font-size: var(--font-size-base);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  transition:
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Shimmer overlay on hover */
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.25) 50%,
+    transparent 60%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.45s ease;
+}
+
+.btn:hover::after {
+  transform: translateX(100%);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.btn:active {
+  transform: scale(0.97) translateY(1px);
+}
+
+/* Primary — ungu gradient */
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-end) 100%);
+  color: #ffffff;
+  width: 100%;
+  box-shadow: var(--shadow-btn);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow:
+    0 12px 32px rgba(99, 102, 241, 0.60),
+    0 6px 16px rgba(99, 102, 241, 0.35);
+  filter: brightness(1.10);
+}
+
+/* Secondary — biru/teal gradient */
+.btn-secondary {
+  background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-secondary-end) 100%);
+  color: #ffffff;
+  width: 100%;
+  box-shadow: 0 4px 15px var(--color-secondary-glow);
+}
+
+.btn-secondary:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow:
+    0 12px 32px rgba(14, 165, 233, 0.55),
+    0 6px 16px rgba(14, 165, 233, 0.30);
+  filter: brightness(1.10);
+}
+
+/* Delete — outline merah dengan hover fill */
+.btn-delete {
+  background: transparent;
+  color: var(--color-error);
+  border: 1.5px solid var(--color-error);
+  padding: var(--space-xs) var(--space-sm);
+  font-size: var(--font-size-sm);
+  min-height: var(--touch-target);
+  min-width: var(--touch-target);
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+  box-shadow: none;
+}
+
+.btn-delete:hover {
+  background: var(--color-error);
+  color: #ffffff;
+  transform: translateY(-1px) scale(1.05);
+  box-shadow: 0 4px 12px var(--color-error-glow);
+}
+
+/* Ghost — outline abu-abu lembut untuk aksi sekunder/destruktif ringan */
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text-muted);
+  border: 1.5px solid rgba(107, 114, 128, 0.35);
+  width: 100%;
+  box-shadow: none;
+}
+
+.btn-ghost:hover {
+  background: rgba(107, 114, 128, 0.08);
+  border-color: rgba(107, 114, 128, 0.55);
+  color: var(--color-text);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 4px 12px rgba(107, 114, 128, 0.15);
+}
+
+body.theme-dark .btn-ghost {
+  border-color: rgba(148, 163, 184, 0.30);
+  color: var(--color-text-muted);
+}
+
+body.theme-dark .btn-ghost:hover {
+  background: rgba(148, 163, 184, 0.10);
+  border-color: rgba(148, 163, 184, 0.50);
+  color: var(--color-text);
+}
+
+/* Budget form — dua tombol berdampingan */
+#budget-form .btn-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+/* Theme toggle */
+#theme-toggle {
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--color-text);
+  border: 1px solid var(--glass-border);
+  padding: var(--space-xs) var(--space-md);
+  min-height: var(--touch-target);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft-out);
+  transition:
+    transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.2s ease,
+    background 0.25s ease;
+}
+
+#theme-toggle:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow:
+    var(--shadow-soft-out),
+    0 0 12px var(--color-accent-glow);
+}
+
+#theme-toggle:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------
+   9. Daftar Transaksi
+   --------------------------------------------------------------- */
+#transaction-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: var(--space-xs);
+}
+
+/* Scrollbar */
+#transaction-list::-webkit-scrollbar { width: 5px; }
+#transaction-list::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: var(--radius-sm);
+}
+#transaction-list::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.30);
+  border-radius: var(--radius-sm);
+}
+#transaction-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.55);
+}
+
+.transaction-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 2px 8px rgba(31, 38, 135, 0.08);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.transaction-item:hover {
+  transform: translateX(4px);
+  box-shadow: 0 4px 16px rgba(31, 38, 135, 0.14);
+  border-color: rgba(99, 102, 241, 0.35);
+}
+
+.transaction-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.transaction-name {
+  font-weight: 600;
+  font-family: var(--font-heading);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: -0.01em;
+}
+
+.transaction-meta {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+/* Category badge */
+.transaction-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background: linear-gradient(135deg,
+    rgba(99, 102, 241, 0.12),
+    rgba(139, 92, 246, 0.08));
+  color: var(--color-accent);
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(99, 102, 241, 0.20);
+  width: fit-content;
+}
+
+.transaction-amount {
+  font-weight: 800;
+  font-family: var(--font-heading);
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-end));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-size: 0.95rem;
+  letter-spacing: -0.02em;
+}
+
+.transaction-empty,
+.transaction-list-empty {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-style: italic;
+  padding: var(--space-lg) 0;
+  list-style: none;
+}
+
+/* ---------------------------------------------------------------
+   10. Chart
+   --------------------------------------------------------------- */
+.chart-card {
+  display: flex;
+  flex-direction: column;
+}
+
+#chart-container {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+#expense-chart {
+  width: 100% !important;
+  height: auto !important;
+}
+
+#chart-empty-message {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-style: italic;
+  padding: var(--space-xl) 0;
+}
+
+/* ---------------------------------------------------------------
+   11. Banner Peringatan & Error
+   --------------------------------------------------------------- */
+#budget-warning {
+  background: var(--color-warning-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--color-warning-text);
+  border: 1px solid var(--color-warning-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  font-weight: 600;
+  box-shadow: 0 4px 16px rgba(245, 158, 11, 0.20);
+  animation: pulse-warning 2.5s ease-in-out infinite;
+}
+
+@keyframes pulse-warning {
+  0%, 100% { box-shadow: 0 4px 16px rgba(245, 158, 11, 0.20); }
+  50%       { box-shadow: 0 4px 24px rgba(245, 158, 11, 0.40); }
+}
+
+#budget-warning[hidden] { display: none; }
+
+#fatal-error {
+  background: var(--color-fatal-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--color-fatal-text);
+  border-bottom: 2px solid var(--color-fatal-border);
+  padding: var(--space-md) var(--space-xl);
+  font-weight: 600;
+  text-align: center;
+}
+
+#fatal-error[hidden] { display: none; }
+
+/* ---------------------------------------------------------------
+   12. Transisi Tema
+   --------------------------------------------------------------- */
+body,
+.card,
+.app-header,
+.app-footer,
+input[type="text"],
+input[type="number"],
+select,
+.transaction-item,
+#budget-warning,
+#fatal-error {
+  transition:
+    background 0.30s ease,
+    background-color 0.30s ease,
+    color 0.30s ease,
+    border-color 0.30s ease,
+    box-shadow 0.30s ease;
+}
+
+/* ---------------------------------------------------------------
+   13. Media Query — Mobile (<768px)
+   --------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .app-main {
+    grid-template-columns: 1fr;
+    padding: var(--space-md);
+    gap: var(--space-md);
+  }
+
+  .app-header {
+    padding: var(--space-md);
+  }
+
+  .app-header h1 {
+    font-size: var(--font-size-lg);
+  }
+
+  .balance-card #total-balance {
+    font-size: var(--font-size-xl);
+  }
+
+  #chart-container {
+    max-width: 260px;
+  }
+
+  .card {
+    padding: var(--space-md);
+  }
+
+  body::before { width: 280px; height: 280px; }
+  body::after  { width: 220px; height: 220px; }
+}
+
+/* ---------------------------------------------------------------
+   14. Empty State — Daftar Transaksi Kosong
+   --------------------------------------------------------------- */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-lg) var(--space-md);
+  gap: var(--space-sm);
+  width: 100%;
+}
+
+.empty-state__illustration {
+  width: 160px;
+  height: auto;
+  margin-bottom: var(--space-sm);
+  animation: empty-float 3.6s ease-in-out infinite;
+  filter: drop-shadow(0 8px 16px rgba(249, 168, 201, 0.35));
+}
+
+.empty-state__illustration svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@keyframes empty-float {
+  0%, 100% { transform: translateY(0px);   }
+  50%       { transform: translateY(-8px);  }
+}
+
+.empty-state__title {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  /* Gradient pastel pink-ungu */
+  background: linear-gradient(135deg, #f472b6, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0;
+}
+
+.empty-state__subtitle {
+  font-family: var(--font-family);
+  font-size: var(--font-size-sm);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  max-width: 240px;
+  margin: 0;
+}
+
+/* Dark mode — sedikit lebih terang agar terbaca */
+body.theme-dark .empty-state__title {
+  background: linear-gradient(135deg, #f9a8d4, #c4b5fd);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+body.theme-dark .empty-state__illustration {
+  filter: drop-shadow(0 8px 20px rgba(167, 139, 250, 0.30));
+}
+
+/* Pastikan li wrapper tidak punya bullet/padding aneh */
+li.transaction-empty {
+  list-style: none;
+  width: 100%;
+}
+
+/* ---------------------------------------------------------------
+   15. Organic Blob Decorations — per-card variations
+   Teknik: ::before = blob utama (sudut), ::after = blob sekunder (kecil)
+   Semua blob pakai overflow:hidden pada .card agar tidak keluar batas.
+   --------------------------------------------------------------- */
+
+/* Pastikan card jadi stacking context untuk blob */
+.card {
+  overflow: hidden;
+}
+
+/* Base blob — shared properties */
+[class*="card--blob"]::before,
+[class*="card--blob"]::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0.55;
+  will-change: transform, opacity;
+  transition: opacity 0.3s ease;
+}
+
+/* Blob muncul lebih jelas saat card di-hover */
+[class*="card--blob"]:hover::before {
+  opacity: 0.80;
+  animation-play-state: paused; /* freeze saat hover agar tidak bergerak */
+}
+[class*="card--blob"]:hover::after {
+  opacity: 0.70;
+  animation-play-state: paused;
+}
+
+/* Konten kartu harus di atas blob */
+[class*="card--blob"] > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Floating keyframes untuk card blobs — lebih halus dari background orbs */
+@keyframes card-blob-drift-1 {
+  0%   { transform: translate3d(0,    0px,  0) scale(1.00) rotate(0deg);   }
+  35%  { transform: translate3d(6px,  -8px, 0) scale(1.05) rotate(4deg);   }
+  70%  { transform: translate3d(-4px,  5px, 0) scale(0.97) rotate(-3deg);  }
+  100% { transform: translate3d(0,    0px,  0) scale(1.00) rotate(0deg);   }
+}
+
+@keyframes card-blob-drift-2 {
+  0%   { transform: translate3d(0,    0px,  0) scale(1.00) rotate(0deg);   }
+  40%  { transform: translate3d(-7px,  6px, 0) scale(1.04) rotate(-5deg);  }
+  75%  { transform: translate3d(5px,  -4px, 0) scale(0.96) rotate(3deg);   }
+  100% { transform: translate3d(0,    0px,  0) scale(1.00) rotate(0deg);   }
+}
+
+@keyframes card-blob-drift-3 {
+  0%   { transform: translate3d(0,   0px,   0) scale(1.00) rotate(0deg);   }
+  45%  { transform: translate3d(5px, -7px,  0) scale(1.06) rotate(6deg);   }
+  80%  { transform: translate3d(-3px, 4px,  0) scale(0.95) rotate(-4deg);  }
+  100% { transform: translate3d(0,   0px,   0) scale(1.00) rotate(0deg);   }
+}
+
+/* ── Kartu 1: Balance — blob ungu besar di kanan atas ── */
+.card--blob-1::before {
+  width: 130px;
+  height: 110px;
+  background: rgba(139, 92, 246, 0.28);
+  border-radius: 62% 38% 70% 30% / 45% 55% 45% 55%;
+  top: -30px;
+  right: -30px;
+  animation: card-blob-drift-1 12s ease-in-out infinite;
+}
+.card--blob-1::after {
+  width: 70px;
+  height: 60px;
+  background: rgba(99, 102, 241, 0.22);
+  border-radius: 40% 60% 30% 70% / 60% 40% 60% 40%;
+  bottom: 10px;
+  left: -15px;
+  animation: card-blob-drift-2 9s ease-in-out infinite;
+}
+
+/* ── Kartu 2: Tambah Transaksi — blob teal di kiri atas ── */
+.card--blob-2::before {
+  width: 100px;
+  height: 120px;
+  background: rgba(14, 165, 233, 0.22);
+  border-radius: 30% 70% 55% 45% / 55% 35% 65% 45%;
+  top: -25px;
+  left: -20px;
+  animation: card-blob-drift-3 10s ease-in-out infinite;
+}
+.card--blob-2::after {
+  width: 80px;
+  height: 65px;
+  background: rgba(6, 182, 212, 0.18);
+  border-radius: 70% 30% 40% 60% / 35% 65% 35% 65%;
+  bottom: -20px;
+  right: 20px;
+  animation: card-blob-drift-1 14s ease-in-out infinite reverse;
+}
+
+/* ── Kartu 3: Daftar Transaksi — blob pink di kanan bawah ── */
+.card--blob-3::before {
+  width: 120px;
+  height: 90px;
+  background: rgba(244, 114, 182, 0.20);
+  border-radius: 55% 45% 35% 65% / 65% 35% 65% 35%;
+  bottom: -25px;
+  right: -20px;
+  animation: card-blob-drift-2 11s ease-in-out infinite;
+}
+.card--blob-3::after {
+  width: 60px;
+  height: 75px;
+  background: rgba(167, 139, 250, 0.18);
+  border-radius: 45% 55% 65% 35% / 40% 60% 40% 60%;
+  top: 15px;
+  left: -15px;
+  animation: card-blob-drift-3 8s ease-in-out infinite reverse;
+}
+
+/* ── Kartu 4: Chart — blob amber/kuning di kiri atas ── */
+.card--blob-4::before {
+  width: 110px;
+  height: 100px;
+  background: rgba(251, 191, 36, 0.20);
+  border-radius: 65% 35% 50% 50% / 40% 60% 40% 60%;
+  top: -20px;
+  left: -25px;
+  animation: card-blob-drift-1 15s ease-in-out infinite reverse;
+}
+.card--blob-4::after {
+  width: 75px;
+  height: 85px;
+  background: rgba(245, 158, 11, 0.15);
+  border-radius: 35% 65% 60% 40% / 55% 45% 55% 45%;
+  bottom: -15px;
+  right: -15px;
+  animation: card-blob-drift-2 10s ease-in-out infinite;
+}
+
+/* ── Kartu 5: Kategori Kustom — blob hijau mint di kanan atas ── */
+.card--blob-5::before {
+  width: 95px;
+  height: 115px;
+  background: rgba(52, 211, 153, 0.20);
+  border-radius: 40% 60% 45% 55% / 60% 40% 60% 40%;
+  top: -20px;
+  right: -15px;
+  animation: card-blob-drift-3 13s ease-in-out infinite;
+}
+.card--blob-5::after {
+  width: 65px;
+  height: 55px;
+  background: rgba(16, 185, 129, 0.16);
+  border-radius: 60% 40% 35% 65% / 45% 55% 45% 55%;
+  bottom: 20px;
+  left: -10px;
+  animation: card-blob-drift-1 9s ease-in-out infinite reverse;
+}
+
+/* ── Kartu 6: Batas Pengeluaran — blob merah-rose di kiri bawah ── */
+.card--blob-6::before {
+  width: 105px;
+  height: 95px;
+  background: rgba(251, 113, 133, 0.20);
+  border-radius: 50% 50% 65% 35% / 35% 65% 35% 65%;
+  bottom: -20px;
+  left: -20px;
+  animation: card-blob-drift-2 12s ease-in-out infinite reverse;
+}
+.card--blob-6::after {
+  width: 70px;
+  height: 80px;
+  background: rgba(244, 63, 94, 0.15);
+  border-radius: 35% 65% 40% 60% / 60% 40% 60% 40%;
+  top: -15px;
+  right: 25px;
+  animation: card-blob-drift-3 10s ease-in-out infinite;
+}
+
+/* Dark mode — blob sedikit lebih terang agar terlihat di bg gelap */
+body.theme-dark .card--blob-1::before { background: rgba(167, 139, 250, 0.30); }
+body.theme-dark .card--blob-1::after  { background: rgba(129, 140, 248, 0.24); }
+body.theme-dark .card--blob-2::before { background: rgba(56, 189, 248, 0.26); }
+body.theme-dark .card--blob-2::after  { background: rgba(34, 211, 238, 0.20); }
+body.theme-dark .card--blob-3::before { background: rgba(249, 168, 212, 0.24); }
+body.theme-dark .card--blob-3::after  { background: rgba(196, 181, 253, 0.20); }
+body.theme-dark .card--blob-4::before { background: rgba(253, 224, 71, 0.22); }
+body.theme-dark .card--blob-4::after  { background: rgba(251, 191, 36, 0.18); }
+body.theme-dark .card--blob-5::before { background: rgba(110, 231, 183, 0.24); }
+body.theme-dark .card--blob-5::after  { background: rgba(52, 211, 153, 0.18); }
+body.theme-dark .card--blob-6::before { background: rgba(253, 164, 175, 0.24); }
+body.theme-dark .card--blob-6::after  { background: rgba(251, 113, 133, 0.18); }
+
+/* ---------------------------------------------------------------
+   16. Custom Chart Tooltip — Glassmorphism
+   --------------------------------------------------------------- */
+#chart-custom-tooltip {
+  position: absolute;
+  z-index: 9999;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 160px;
+  max-width: 220px;
+  padding: 10px 14px;
+
+  /* Glassmorphism */
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 14px;
+  box-shadow:
+    0 8px 32px rgba(31, 38, 135, 0.18),
+    0 2px 8px  rgba(31, 38, 135, 0.10),
+    0 0 0 1.5px var(--ctt-accent, rgba(99, 102, 241, 0.30));
+
+  font-family: var(--font-family, "Nunito Sans", sans-serif);
+
+  /* Transisi masuk/keluar */
+  opacity: 0;
+  transition:
+    opacity 0.18s ease,
+    left 0.08s ease,
+    top  0.08s ease;
+}
+
+/* Dot warna slice aktif */
+.ctt__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 6px var(--ctt-accent, rgba(99, 102, 241, 0.50));
+}
+
+.ctt__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+/* Nama kategori — warna aksen slice */
+.ctt__label {
+  font-family: var(--font-heading, "Montserrat", sans-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ctt-accent, #6366f1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: -0.01em;
+}
+
+/* Nilai Rp — paling menonjol */
+.ctt__value {
+  font-family: var(--font-heading, "Montserrat", sans-serif);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #1a1a2e;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+/* Persentase — muted */
+.ctt__pct {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #6b7280;
+  letter-spacing: 0.01em;
+}
+
+/* Dark mode */
+body.theme-dark #chart-custom-tooltip {
+  background: rgba(20, 20, 50, 0.80);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.50),
+    0 2px 8px  rgba(0, 0, 0, 0.30),
+    0 0 0 1.5px var(--ctt-accent, rgba(129, 140, 248, 0.40));
+}
+
+body.theme-dark .ctt__value { color: #e2e8f0; }
+body.theme-dark .ctt__pct   { color: #94a3b8; }
+
+/* ---------------------------------------------------------------
+   17. Toast Notifications
+   --------------------------------------------------------------- */
+#toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  min-width: 220px;
+  max-width: 340px;
+  pointer-events: auto;
+  cursor: pointer;
+
+  /* Glassmorphism */
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.90);
+  border-radius: 14px;
+  box-shadow:
+    0 8px 32px rgba(31, 38, 135, 0.16),
+    0 2px 8px  rgba(31, 38, 135, 0.08);
+
+  font-family: var(--font-family, "Nunito Sans", sans-serif);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text, #1a1a2e);
+
+  /* Entrance: slide in dari kanan */
+  transform: translateX(110%);
+  opacity: 0;
+  transition:
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity   0.30s ease;
+  will-change: transform, opacity;
+}
+
+.toast--visible {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* Exit: slide out ke kanan */
+.toast--hiding {
+  transform: translateX(110%);
+  opacity: 0;
+  transition:
+    transform 0.28s ease-in,
+    opacity   0.25s ease-in;
+}
+
+/* Warna aksen per tipe */
+.toast--success { border-left: 4px solid #34d399; }
+.toast--error   { border-left: 4px solid #f87171; }
+.toast--info    { border-left: 4px solid #60a5fa; }
+
+.toast__msg { flex: 1; line-height: 1.4; }
+
+/* Dark mode */
+body.theme-dark .toast {
+  background: rgba(20, 20, 50, 0.82);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.45),
+    0 2px 8px  rgba(0, 0, 0, 0.25);
+}
+
+/* Mobile: full width di bawah */
+@media (max-width: 767px) {
+  #toast-container {
+    bottom: 16px;
+    right: 12px;
+    left: 12px;
+  }
+  .toast {
+    max-width: 100%;
+    min-width: unset;
+  }
+}
+
+/* ---------------------------------------------------------------
+   18. Skeleton Loading
+   --------------------------------------------------------------- */
+
+/* Base shimmer animation */
+@keyframes skeleton-shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position:  400px 0; }
+}
+
+.skeleton {
+  border-radius: var(--radius-sm, 0.5rem);
+  background: linear-gradient(
+    90deg,
+    rgba(163, 177, 198, 0.20) 25%,
+    rgba(163, 177, 198, 0.40) 50%,
+    rgba(163, 177, 198, 0.20) 75%
+  );
+  background-size: 800px 100%;
+  animation: skeleton-shimmer 1.6s ease-in-out infinite;
+}
+
+body.theme-dark .skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.05) 25%,
+    rgba(255, 255, 255, 0.12) 50%,
+    rgba(255, 255, 255, 0.05) 75%
+  );
+  background-size: 800px 100%;
+  animation: skeleton-shimmer 1.6s ease-in-out infinite;
+}
+
+/* Skeleton transaction item */
+.skeleton-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md, 0.875rem);
+  list-style: none;
+}
+
+.skeleton-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.skeleton--line      { height: 12px; }
+.skeleton--line-lg   { width: 65%; }
+.skeleton--line-sm   { width: 40%; }
+.skeleton--amount    { width: 72px; height: 14px; flex-shrink: 0; }
+.skeleton--btn       { width: 52px; height: 32px; border-radius: var(--radius-sm); flex-shrink: 0; }
+
+/* Skeleton chart */
+.skeleton-chart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+}
+
+.skeleton--circle {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+}
+
+.skeleton-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 200px;
+}
+
+/* ---------------------------------------------------------------
+   19. Category List — Daftar Kategori Kustom
+   --------------------------------------------------------------- */
+#custom-category-list {
+  margin-top: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.category-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  background: transparent;
+  transition: background 0.25s ease;
+}
+
+.category-item:hover {
+  background: rgba(99, 102, 241, 0.06);
+}
+
+body.theme-dark .category-item:hover {
+  background: rgba(129, 140, 248, 0.10);
+}
+
+.category-item__name {
+  flex: 1;
+  font-weight: 600;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.category-list__empty {
+  color: var(--color-text-muted);
+  font-style: italic;
+  font-size: var(--font-size-sm);
+  padding: var(--space-md) 0;
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------
+   20. Delete Category Button — Hover Visibility + Soft Red
+   --------------------------------------------------------------- */
+.btn-delete-category {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: var(--color-error);
+  min-height: var(--touch-target);
+  min-width: var(--touch-target);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  padding: var(--space-xs);
+  flex-shrink: 0;
+  /* Tersembunyi secara default */
+  opacity: 0;
+  transition:
+    opacity 0.25s ease,
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+/* Muncul saat parent di-hover */
+.category-item:hover .btn-delete-category {
+  opacity: 1;
+}
+
+/* Muncul saat tombol sendiri di-fokus (keyboard nav) */
+.btn-delete-category:focus-visible {
+  opacity: 1;
+  outline: 2px solid var(--color-error);
+  outline-offset: 2px;
+}
+
+.btn-delete-category:hover {
+  background: rgba(239, 68, 68, 0.12);
+  transform: scale(1.1);
+}
+
+body.theme-dark .btn-delete-category:hover {
+  background: rgba(248, 113, 113, 0.15);
+}
+
+/* ---------------------------------------------------------------
+   21. Confirmation Modal — Glassmorphism
+   --------------------------------------------------------------- */
+#confirmation-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#confirmation-modal[hidden] {
+  display: none;
+}
+
+.modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.modal__panel {
+  position: relative;
+  z-index: 1;
+  max-width: 420px;
+  width: 90%;
+  padding: var(--space-xl);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-glass-hover);
+  animation: modal-enter 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes modal-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal__title {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: var(--space-sm);
+  letter-spacing: -0.02em;
+}
+
+.modal__message {
+  font-size: var(--font-size-base);
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+.modal__actions {
+  display: flex;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+.modal__actions .btn {
+  flex: 1;
+}
+
+/* Tombol Hapus — gradient merah */
+.btn-danger {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 4px 15px rgba(239, 68, 68, 0.40);
+}
+
+.btn-danger:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow:
+    0 12px 32px rgba(239, 68, 68, 0.55),
+    0 6px 16px rgba(239, 68, 68, 0.30);
+  filter: brightness(1.08);
+}
+
+.btn-danger:focus-visible {
+  outline: 3px solid #ef4444;
+  outline-offset: 3px;
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .modal__actions {
+    flex-direction: column-reverse;
+  }
+}
+
+/* ---------------------------------------------------------------
+   22. Toast Undo Button
+   --------------------------------------------------------------- */
+.toast--with-undo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.toast__undo-btn {
+  background: rgba(255, 255, 255, 0.20);
+  border: 1px solid rgba(255, 255, 255, 0.40);
+  color: var(--color-text);
+  border-radius: var(--radius-sm);
+  padding: 4px 12px;
+  font-size: var(--font-size-sm);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  cursor: pointer;
+  min-height: var(--touch-target);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.toast__undo-btn:hover {
+  background: rgba(255, 255, 255, 0.35);
+  transform: scale(1.04);
+}
+
+.toast__undo-btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+body.theme-dark .toast__undo-btn {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.20);
+  color: #e2e8f0;
+}
+
+body.theme-dark .toast__undo-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* ---------------------------------------------------------------
+   23. Number Input — Spin Button Styling
+   Mempercantik panah atas-bawah pada input[type="number"] agar
+   menyatu dengan estetika glassmorphism, terutama di Dark Mode.
+   --------------------------------------------------------------- */
+
+/* Hapus background kotak putih bawaan browser */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  /* Hilangkan background putih kasar */
+  background: transparent;
+  /* Warna panah: putih transparan agar menyatu saat tidak fokus */
+  opacity: 0.35;
+  /* Pastikan panah tetap tampil (jangan sembunyikan sepenuhnya) */
+  -webkit-appearance: inner-spin-button;
+  appearance: auto;
+  cursor: pointer;
+  /* Transisi halus saat hover/fokus */
+  transition: opacity 0.2s ease;
+}
+
+/* Saat input di-hover: panah sedikit lebih terlihat */
+input[type="number"]:hover::-webkit-inner-spin-button,
+input[type="number"]:hover::-webkit-outer-spin-button {
+  opacity: 0.6;
+}
+
+/* Saat input fokus: panah penuh terlihat */
+input[type="number"]:focus::-webkit-inner-spin-button,
+input[type="number"]:focus::-webkit-outer-spin-button {
+  opacity: 1;
+}
+
+/* Dark mode — panah lebih terang agar kontras dengan background gelap */
+body.theme-dark input[type="number"]::-webkit-inner-spin-button,
+body.theme-dark input[type="number"]::-webkit-outer-spin-button {
+  opacity: 0.45;
+  /* Filter invert membuat panah gelap menjadi putih di dark mode */
+  filter: invert(1);
+}
+
+body.theme-dark input[type="number"]:hover::-webkit-inner-spin-button,
+body.theme-dark input[type="number"]:hover::-webkit-outer-spin-button {
+  opacity: 0.75;
+}
+
+body.theme-dark input[type="number"]:focus::-webkit-inner-spin-button,
+body.theme-dark input[type="number"]:focus::-webkit-outer-spin-button {
+  opacity: 1;
+}
+
+/* Firefox — tidak mendukung ::-webkit-spin-button, tapi mendukung
+   appearance: textfield untuk menyembunyikan spinner sepenuhnya.
+   Kita biarkan default Firefox karena sudah cukup bersih. */
+@-moz-document url-prefix() {
+  input[type="number"] {
+    -moz-appearance: number-input;
+  }
+}
